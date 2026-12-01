@@ -1,38 +1,52 @@
-import React from 'react';
-import sm1 from "../assets/sm1.jpg";
-import sm2 from "../assets/sm2.jpg";
-import sm3 from "../assets/sm3.jpg";
-import sm4 from "../assets/sm4.jpg";
-import sm5 from "../assets/sm5.jpg";
-import sm6 from "../assets/sm6.jpg";
-import smallmovie from "../assets/smallmovie.jpg";
-import moviesm2 from "../assets/moviesm2.jpg";
-import s7 from "../assets/s7.jpg";
-import './moviecard.css'
+import { useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import "./moviecard.css";
 
-function MovieCard({Mtitle}) {
+function MovieCard({ movies = [], title = "Trending" }) {
+  const navigate = useNavigate();
+  const listRef = useRef(null);
+
+  const scrollRow = (offset) => {
+    listRef.current?.scrollBy({ left: offset, behavior: "smooth" });
+  };
+
   return (
-    <div>
-        <h1 className="mltitle">{Mtitle}</h1>
-        <div className="mlist">
-            <img src={sm1} alt="" />
-            <img src={sm2} alt="" />
-            <img src={sm3} alt="" />
-            <img src={sm4} alt="" />
-            <img src={sm5} alt="" />
-            <img src={sm6} alt="" />
-            <img src={sm1} alt="" />
-            <img src={sm2} alt="" />
-            <img src={sm3} alt="" />
-            <img src={sm4} alt="" />
-            <img src={sm5} alt="" />
-            <img src={sm6} alt="" />
-            <img src={smallmovie} alt="" />
-            <img src={moviesm2} alt=""/>
-            <img src={s7} alt=""/>
+    <div className="mrow">
+      <div className="mrow-header">
+        <h2 className="mltitle">{title}</h2>
+        <div className="mrow-controls">
+          <button
+            type="button"
+            className="mrow-btn"
+            onClick={() => scrollRow(-400)}
+            aria-label={`Scroll ${title} left`}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            type="button"
+            className="mrow-btn"
+            onClick={() => scrollRow(400)}
+            aria-label={`Scroll ${title} right`}
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
+      </div>
+
+      <div className="mlist" ref={listRef}>
+        {movies.map((item) => (
+          <img
+            key={item._id || item.id || item.name}
+            src={item.poster || item.cover}
+            alt={item.name || "Movie poster"}
+            onClick={() => navigate(`/movie/${item._id || item.id}`)}
+          />
+        ))}
+      </div>
     </div>
-  )
+  );
 }
 
-export default MovieCard
+export default MovieCard;

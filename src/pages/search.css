@@ -1,0 +1,253 @@
+.search-netflix {
+  background-color: #000000;
+  min-height: 100vh;
+  display: flex;
+  color: #ffffff;
+  font-family: "Raleway", sans-serif;
+}
+
+.search-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 48px 20px;
+  box-sizing: border-box;
+}
+
+.search-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(
+    to bottom,
+    #000000 75%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  padding: 8px 130px 22px 0;
+}
+
+.search-input-box {
+  display: flex;
+  align-items: center;
+  max-width: 680px;
+  background-color: #141414;
+  border: 1px solid #2b2b2b;
+  border-radius: 25px;
+  padding: 0 18px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-input-box:focus-within {
+  border-color: red;
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.18);
+}
+
+.search-input-icon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 14px 12px;
+}
+
+.search-input::placeholder {
+  color: #9b9b9b;
+}
+
+.search-clear-btn {
+  background: #2b2b2b;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.search-clear-btn:hover {
+  background-color: red;
+}
+
+.search-results-section {
+  margin-top: 8px;
+}
+
+.search-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-mltitle {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.search-result-count {
+  color: #b3b3b3;
+  font-size: 14px;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 24px 16px;
+}
+
+.search-movie-card {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-poster-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 7%;
+  overflow: hidden;
+  background-color: #141414;
+}
+
+.search-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 7%;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.search-movie-card:hover .search-poster,
+.search-movie-card:focus-visible .search-poster {
+  transform: scale(1.08);
+}
+
+.search-movie-card:focus-visible {
+  outline: 2px solid red;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.search-movie-meta {
+  padding: 10px 4px 0;
+}
+
+.search-movie-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-movie-genre {
+  margin: 0;
+  font-size: 13px;
+  color: #a3a3a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-loading {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #d4d4d4;
+}
+
+.search-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #2b2b2b;
+  border-top-color: red;
+  border-radius: 50%;
+  animation: search-spin 0.8s linear infinite;
+}
+
+@keyframes search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.search-empty {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: #b3b3b3;
+}
+
+.search-empty-text {
+  margin: 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.search-reset-btn {
+  font-size: 15px;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  color: #ffffff;
+  background-color: red;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.search-reset-btn:hover {
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .search-netflix {
+    flex-direction: column;
+  }
+
+  .search-main {
+    width: 100%;
+    padding: 16px 16px 36px;
+  }
+
+  .search-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 18px 12px;
+  }
+}
